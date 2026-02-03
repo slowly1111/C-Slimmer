@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C-Slimmer</title>
+    <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+    <!-- 自定义标题栏 -->
+    <div class="title-bar" style="--wails-draggable: drag;">
+        <div class="title-bar-left">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                </svg>
+            </div>
+            <span class="title-text">C-Slimmer</span>
+        </div>
+        <div class="title-bar-right">
+            <button class="title-btn minimize-btn" id="minimizeBtn" title="最小化">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path d="M19 13H5v-2h14v2z" />
+                </svg>
+            </button>
+            <button class="title-btn close-btn" id="closeBtn" title="关闭">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                    <path
+                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div id="app" class="main-content">
+        <!-- 扫描页面 -->
+        <div id="scanPage" class="page active">
+            <div class="scan-animation">
+                <div class="radar-container">
+                    <div class="radar-circle"></div>
+                    <div class="radar-sweep"></div>
+                    <div class="radar-center">
+                        <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+                            <path
+                                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <p class="scan-status" id="scanStatus">正在探测系统垃圾...</p>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="resultPage" class="page">
+            <div class="result-header">
+                <div class="result-size" id="resultSize">0 MB</div>
+                <div class="result-message" id="resultMessage">可释放空间</div>
+            </div>
+            <div class="result-list" id="resultList">
+                <!-- 扫描项目将动态插入 -->
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="cleanBtn">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                    一键变绿
+                </button>
+            </div>
+        </div>
+
+        <!-- 清理完成页面 -->
+        <div id="completePage" class="page">
+            <div class="complete-animation">
+                <div class="checkmark-circle">
+                    <svg viewBox="0 0 24 24" width="80" height="80" fill="currentColor">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="complete-message">
+                <div class="complete-size" id="completeSize">成功释放 0 MB 空间</div>
+                <div class="complete-tip">您的 C 盘已恢复健康</div>
+            </div>
+            <button class="btn btn-success" id="exitBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path
+                        d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                </svg>
+                关闭程序
+            </button>
+        </div>
+    </div>
+
+    <script src="./src/main.js" type="module"></script>
+</body>
+
+</html>
